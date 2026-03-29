@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Palette Generator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Color Palette Generator</h1>
+    <p class="sub">Generate harmonious palettes from any base color</p>
+    <div class="controls">
+      <div class="ctrl-card">
+        <div class="ctrl-label">Base Color</div>
+        <input
+          type="color"
+          id="baseColor"
+          value="#2563eb"
+          onchange="generate()"
+        />
+        <input
+          type="text"
+          id="hexInput"
+          value="#2563eb"
+          style="
+            font-family: &quot;DM Mono&quot;, monospace;
+            font-size: 13px;
+            width: 80px;
+            border: 1px solid #e5e3de;
+            border-radius: 8px;
+            padding: 6px 8px;
+            outline: none;
+          "
+          oninput="onHexInput(this.value)"
+        />
+      </div>
+      <div class="ctrl-card">
+        <div class="ctrl-label">Harmony</div>
+        <select id="harmonySelect" onchange="generate()">
+          <option value="complementary">Complementary</option>
+          <option value="analogous" selected>Analogous</option>
+          <option value="triadic">Triadic</option>
+          <option value="split">Split Complementary</option>
+          <option value="tetradic">Tetradic</option>
+          <option value="monochromatic">Monochromatic</option>
+        </select>
+      </div>
+      <div class="ctrl-card">
+        <div class="ctrl-label">Shades</div>
+        <select id="shadesCount" onchange="generate()">
+          <option value="5">5 shades</option>
+          <option value="9" selected>9 shades</option>
+          <option value="11">11 shades</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="generate()">Generate</button>
+      <button class="btn btn-ghost" onclick="randomBase()">Random</button>
+      <button class="btn btn-ghost" onclick="exportCSS()">Export CSS</button>
+    </div>
+    <div class="palettes" id="palettes"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
